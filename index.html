@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8"/>
+<title>Clash Royale Lucky Chest Simulator</title>
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="icon" type="image/x-icon" href="images/drops/magic_lucky_drop.png">
+</head>
+
+
+<!-- 
+id when it seems useful
+name for buttons and inputs
+
+
+
+-->
+
+
+<body>
+
+<div id = "wrapper" class = "flexbox">
+    <div id="banner" class = "flexbox clash_font">Clash Royale Lucky Chest Simulator</div>
+    
+    <div style="height:15px;"></div>
+    
+    <div id = "tag_container" class="flexbox">
+        <div class="text">Link to your account for card & chest levels!</div>
+        <input type = "text" name="tag" placeholder="Your player tag">
+        <div class="button" name="tag_submit">Load</div>
+    </div>
+
+
+    <div style="height:15px;"></div>
+
+
+
+    <div id="centre_drop_display">
+        <div id="open_button_container" class="flexbox">
+            <div></div>
+            <div class="button" name="one_drop">New chest</div>
+            <div class="double_container flexbox">
+                <div class="button" name="multiple_drops">Multi open</div>
+                <input type="text" name="number" maxlength="4">
+            </div>
+            <div class="button" name="fast_open">Faster open</div>
+
+            <div class="double_container flexbox">
+                <div name="chest_level">Chest level</div>
+                <input type="number" name="level_input">
+            </div>
+            
+
+
+        </div>
+
+        <div id = "dropContainer"></div>
+
+
+        <div id = "dropListContainer" class="flexbox">
+            <div id = "dropListTitleContainer" class = "flexbox">
+                <div></div>
+                <div id = "dropListTitle" class="flexbox">
+                    <div>Choose your chest</div>
+                </div>
+            </div>
+            <div id = "dropList" class="flexbox"></div>
+        </div>
+
+
+    </div>
+
+    <div style="height:15px"></div>
+    <div class = "rewardList"></div>
+    <div style="height:15px;"></div>
+    <div name="sortRewards" class = "button">Sort rewards</div>
+</div>  
+
+</body>
+
+
+<script src="home_script.js"></script>
+</html>

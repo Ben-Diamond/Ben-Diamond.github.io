@@ -1,0 +1,502 @@
+@font-face { font-family: clash; src: url('images/fonts/clash_font.ttf'); } 
+
+/* div {
+    border: solid black 1px;
+} */
+
+
+:root {
+    --chest_width: calc(300px * 1.05);
+    --chest_height: calc(403px * 1.05);
+    --blue9: #03045e;
+    --blue8: #023e8a;
+    --blue7: #0077b6;
+    --blue6: #0096c7;
+    --blue5: #00b4d8;
+    --blue4: #48cae4;
+    --blue3: #90e0ef;
+    --blue2: #ade8f4;
+    --blue1: #caf0f8;
+    
+}
+
+
+
+* {
+    float:left;
+    user-select: none;
+    box-sizing: border-box;
+    font-family: arial;
+}
+
+img {
+    object-fit: contain;
+}
+
+h2 {
+    color:red;
+}
+
+.flexbox {
+    display:flex;
+    align-items: center;
+}
+
+.hidden {
+    display:none;
+}
+
+.clash_font {
+    font-family: clash !important;
+    color: white;
+    -webkit-text-stroke: 1px black;
+}
+
+input[type=text] {
+    border: solid var(--blue9) 1.5px;
+    border-radius:3px;
+}
+
+
+#wrapper {
+    padding: 20px;
+    width: calc(100vw - 17px); /* There seems to be a 8-9px top and right margin by default in Firefox and Edge */
+    /* background-color:  rgba(58, 10, 10, 0.11); */
+    background-color: var(--blue1);
+    flex-direction: column;
+    transform-origin: top center;
+}
+
+
+#banner {
+    width: 800px;
+    height: 100px;
+    border: solid 5px  var(--blue9);
+    background-color: var(--blue8);
+    justify-content: center;
+    text-align: center;
+    font-size: 25px;
+    
+    -webkit-text-stroke-width: 2px;
+}
+
+#tag_container {
+    width: 500px;
+    height: 50px;
+    padding: 8px;
+    border: solid 3px var(--blue9);
+    background-color: var(--blue7);
+    color: white;
+}
+
+#tag_container div.text{
+    margin:5px;
+}
+
+#tag_container input[name=tag] {
+    margin: 5px 0 5px 0;
+    height: 20px;
+    width: 100px;
+}
+
+#tag_container .button {
+    margin:5px;
+    width:40px;
+    height:20px;
+    justify-content: center;
+}
+
+#confirm_text_container {
+    width: 100%;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#confirm_text_container > div{
+    height: 20px;
+    display: flex; align-items: center;
+    justify-content: center;
+    /* border: solid 1px red; */
+}
+
+
+#player_name {
+    border: solid 1px var(--blue9);
+    background-color: var(--blue6);
+    border-radius: 3px;
+    padding: 1.5px 3.5px 1.5px 3.5px;
+    margin-left: 7px;
+}
+
+
+.button {
+    border: solid 1.5px var(--blue9);
+    border-radius: 2px;
+    background-color: var(--blue6);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    cursor: pointer;
+    font-size: 12px;
+    transition: all .08s linear;
+    outline: solid var(--blue9) 0px; 
+    color: white;
+}
+
+.button:hover{
+    background-color: var(--blue5);
+    outline-width: 2.5px;
+    /* transform: rotate(1deg); */
+}
+
+#centre_drop_display {
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; 
+    /* above: "auto" means the middle column only as wide as the content;
+    1fr means "1 fractional unit", which will divide it evely between left and right */
+}
+
+/* LEFT SIDE */
+
+#open_button_container {
+    justify-self: flex-end;
+    width: 140px;
+    height: 400px;
+    /* background-color: var(--blue2); */
+
+    flex-direction: column;
+    gap:20px;
+}
+
+.double_container{
+    width: 80%;
+    height:110px;
+    background-color: #90e0ef;
+    border-radius: 15px;
+
+    flex-direction: column;
+    justify-content: center;
+    gap:10px;
+}
+
+#open_button_container .button{
+    width: 80px;
+    height: 60px;
+
+    font-size:16px;
+    font-weight: bold;
+    
+}
+
+input[name=number], input[name=level_input] {
+    width:45px;
+
+    border-color: var(--blue6);
+    border-radius: 2px;
+    outline-width: 0px;
+    outline-style: solid;
+    outline-color: var(--blue6);
+    transition: all 0.1s linear;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+  /* display:none; */
+}
+
+[name=fast_open]:not(.active) {
+    background-color: #faaaae;
+    border-color: #83061b;
+    outline-color: #5e0312;
+}
+
+[name=fast_open]:not(.active):hover {
+    background-color: #fdc2c5;
+}
+
+[name=fast_open].active {
+    background-color: #02adad;
+    border-color: #035e47;
+    outline-color: #035e47;
+    outline-width: 5px;
+}
+
+[name=fast_open].active:hover {
+    background-color: #03c4c4;
+}
+
+[name=chest_level] {
+    border: solid 1.5px var(--blue9);
+    border-radius: 2px;
+    background-color: var(--blue6);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    
+    color: white;
+
+    width: 80px;
+    height: 60px;
+
+    font-size:16px;
+    font-weight: bold;
+}
+
+
+ /* MIDDLE */
+    #dropContainer {
+        width:  var(--chest_width);
+        height: var(--chest_height);
+        background-color: rgba(110, 85, 85, 0.589);
+        outline: solid 3px var(--blue9); 
+        /* idk */
+        position: relative;
+    }
+
+    #dropContainer:hover{
+        cursor: pointer;
+    }
+
+    #clickHere{
+        position: absolute;
+        color: var(--blue6);
+        opacity: 50%;
+        left: 50%;
+        top: 7%;
+        transform: translateX(-50%);
+    }
+    
+
+    .chest {
+        width: 100% ;
+        height: 100%;
+        position: relative;
+        left:0;
+        top:0;
+    }
+
+    .floor {
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        width: 100%;
+    }
+
+    .token {
+        position: absolute;
+        bottom:4.4%; 
+        left: 30%;
+        width: 8.78%;
+    }
+
+    /* the SECOND token */
+    .token:nth-child(4){
+        left: 40.3%;
+    }
+    /* the THRID token */
+    .token:nth-child(5){ 
+        left: 50.6%;
+    }
+
+    /* the THRID token */
+    .token:nth-child(6){ 
+        left: 60.9%;
+    }
+
+    .reward_large {
+        position: absolute;
+        width: 40%;
+        left: 31%;
+        top: 25%;
+    }
+
+    .reward_name_large {
+        position: absolute;
+        text-align: center;
+        width: 100%;
+        top: 14%;
+        font-size: 23px;
+        -webkit-text-stroke-width: 2px;
+    }
+
+    .quantity_large {
+        position: absolute;
+        text-align: center;
+        width: 100%;
+        top: 64%;
+        font-size: 27px;
+        -webkit-text-stroke-width: 2px;
+    }
+
+ /* RIGHT SIDE */
+
+#dropListContainer {
+    justify-self: flex-start;
+    height:var(--chest_height);
+    background-color: var(--blue3);
+    border-top-right-radius: 20px;
+    border-bottom-right-radius: 20px;
+
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+#dropListTitleContainer {
+    height: 68px;
+    width: 100%;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#dropListTitle {
+    height: 50px;
+    width: 150px;
+    padding: 10px;
+
+    background-color: var(--blue7);
+    border: solid 3px var(--blue9);
+    border-radius: 5px;
+
+
+
+    text-align: center;
+    color: white;
+    font-weight: bold;
+}
+
+#dropList {
+    height: calc(var(--chest_height) - 68px);
+}
+
+#dropList .dropSet {
+    width: 100px;
+    /* height:var(--chest_height); */
+    height: 100%;
+
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    
+}
+
+.dropSet .flexItem {
+    width: 75px;
+    aspect-ratio: calc(100/75);
+    justify-content: center;
+}
+
+.drop_small_container {
+    width: 70px;
+    aspect-ratio: calc(100/75);
+
+    border-width: 1.5px;
+    border-style: solid;
+    border-radius: 3px;
+
+    cursor: pointer;
+    transition: all .1s linear;
+    transform-origin: center;
+    outline-style:solid;
+    outline-width:0px;
+}
+
+.drop_small_container:hover {
+    outline-width: 2.5px;
+    width: 75px;
+}
+
+.drop_small_container.selected {
+    width: 75px;
+    outline-width: 5px;
+    
+}
+
+.drop_small {
+    /* somehow managed to find something that worked */
+    width: 100%;
+    height: 100%;
+    object-position: 0% 30%;
+    object-fit: cover;
+    transform-origin:bottom;
+    transition: all .08s linear;
+}
+
+
+ /* BOTTOM */
+
+.rewardList {
+    height: 200px;
+    width: 498px;
+
+    background-color: var(--blue4);
+    border: solid 1px var(--blue9);
+
+    overflow-y: scroll;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue6) var(--blue1);
+
+
+}
+
+.rewardContainer {
+    width: 60px;
+    height: 70px;
+    padding: 5px;
+    position: relative;
+    top: -15px;
+}
+
+.reward_small {
+    width: 115%;
+    
+}
+
+.reward_small.bounce {
+    animation: bounce 0.4s 1 ease-in-out;
+}
+
+
+@keyframes bounce {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-5px);}
+    100% {transform: translateY(0);}
+}
+
+.quantity_small {
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    top: 105%;
+    font-size: 10px;
+}
+
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.counter {
+  transition: --num 0.4s ease-out;
+  counter-reset: num var(--num);
+}
+
+.counter::after {
+  content: counter(num);
+}
+
+
+.button[name=sortRewards] {
+    width: 100px;
+    height: 25px;
+}
