@@ -376,12 +376,7 @@ levelInput.oninput = function(thing) {
     }
 }
 
-document.querySelector("[name=tag_submit]").onclick = () => { // same as function() {
-    // DELETE THIS
-    if (document.querySelector("input[name=tag]").value == "") {
-        document.querySelector("input[name=tag]").value = "2UQU0UP90";
-    }
-    
+document.querySelector("[name=tag_submit]").onclick = () => { // same as function() {    
     var search = initialise_tag();
     if (search.length > 0) {loadPlayer(search)}
 }
