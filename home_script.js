@@ -1,5 +1,5 @@
 // arrow functions do not alter "this" btw
-const IMAGES = "./images";
+const IMAGES = "images";
 // const API = "http://localhost:5000/api";
 const API = "https://clashroyaleapi.eu.pythonanywhere.com/api";
 var tag = "NONE";
