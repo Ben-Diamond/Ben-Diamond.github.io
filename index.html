@@ -7,22 +7,16 @@
 <link rel="icon" type="image/x-icon" href="images/drops/magic_lucky_drop.png">
 </head>
 
-
-<!-- 
-id when it seems useful
-name for buttons and inputs
-
-
-
--->
-
-
-<body>
-
 <div id = "wrapper" class = "flexbox">
-    <div id="banner" class = "flexbox clash_font">Clash Royale Lucky Chest Simulator</div>
+    <div id="banner" class = "flexbox clash_font">
+        Clash Royale Lucky Chest Simulator
+    </div>
+
+  
+
+ 
     
-    <div style="height:15px;"></div>
+    <div style="height:10px;"></div>
     
     <div id = "tag_container" class="flexbox">
         <div class="text">Link to your account for card & chest levels!</div>
@@ -31,7 +25,7 @@ name for buttons and inputs
     </div>
 
 
-    <div style="height:15px;"></div>
+    <div style="height:12px;"></div>
 
 
 
@@ -73,7 +67,28 @@ name for buttons and inputs
     <div style="height:15px"></div>
     <div class = "rewardList"></div>
     <div style="height:15px;"></div>
-    <div name="sortRewards" class = "button">Sort rewards</div>
+    <div name="sortRewards" class = "button">Sort rewards</div>    
+
+    <div id="info_button" class="flexbox">
+        ?
+    </div>
+
+    <div id="info_box" class="hide" data-hiding="false">
+        This website simulates the opening of the lucky chests from Clash Royale. You can obtain these
+        by winning battles, through Pass Royale, or other various reward screens.
+        <br><br>
+        The simulation uses true probabilities, sourced from 
+        <a href="https://supercell.com/en/games/clashroyale/blog/news/clash-royale-chest-info-2/">the offocial blog</a>
+        (last updated August 2026). Card information is sourced from 
+        <a href="https://developer.clashroyale.com/#/">the offocial API</a>.
+        <br><br>
+        The website can be linked to your Clash Royale account, by entering your player tag. 
+        This will provide the correct level for the chests, and prevent you from obtaining cards
+        that you don't have, or have at max level. True rewards are random, and so this will not
+        reflect what your in-game chests will provide.  
+    </div>
+
+
 </div>  
 
 </body>

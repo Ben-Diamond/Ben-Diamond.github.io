@@ -1,7 +1,12 @@
 // arrow functions do not alter "this" btw
-const IMAGES = window.location.href.replace("/index.html","/images");
-// const API = "http://localhost:5000/api";
-const API = "https://clashroyaleapi.eu.pythonanywhere.com/api";
+const IMAGES = "images";
+const LOCAL = false;
+const API = LOCAL ? "http://localhost:5000/api" : "https://clashroyaleapi.eu.pythonanywhere.com/api";
+
+if (LOCAL) {
+    document.querySelector("#banner").innerHTML =  "(local) " + document.querySelector("#banner").innerHTML;
+}
+
 var tag = "NONE";
 var drop_name = "";
 var boxOpenInfo = {};
@@ -28,6 +33,9 @@ const dropColours = {
 };
 const allowed_tag_characters = new Set("0289PYLQGRJCUV");
 
+const banner = document.querySelector("#banner");
+const infoButton = document.querySelector("#info_button");
+const infoBox = document.querySelector("#info_box")
 const dropContainer = document.querySelector("#dropContainer");
 const rewardList = document.querySelector(".rewardList");
 const dropList = document.querySelector("#dropList");
@@ -233,7 +241,7 @@ function upgradeChest(boxOpenInfo, chest, floor, tokens) {
 
 function displayReward() {
     boxOpenInfo.state = "reward";
-    var image = boxOpenInfo.image.replace("IMAGES", IMAGES);
+    var image = boxOpenInfo.image.replace("STATIC_IMAGES", IMAGES);
     dropContainer.innerHTML += `
     <div class="reward_name_large clash_font">${boxOpenInfo.reward_pname}</div>
     <img class="reward_large" src = "${image}">
@@ -260,7 +268,8 @@ function updateNum(reward_name, quantity) {
 }
 
 function addToRewardsList(name, image, quantity) {
-    var reward_already_there = document.querySelector(`.rewardContainer[data-reward_name="${name}"]`)
+    var image = image.replace("STATIC_IMAGES", IMAGES)
+    var reward_already_there = document.querySelector(`.rewardContainer[data-reward_name="${name}"]`);
     if (reward_already_there !== null) {
     }
     else {
@@ -270,7 +279,6 @@ function addToRewardsList(name, image, quantity) {
             <div class="quantity_small clash_font counter" style="--num:0">X</div>
         </div>
         `);
-        // rewardList.innerHTML += ;
     }
 }
 
@@ -301,13 +309,13 @@ function openMultiple() {
         data.rewards.forEach(function(reward) {
             var name = reward.reward_name;
             var quantity = reward.quantity;
-            totals[name] = !(name in totals) ? quantity : totals[name] + quantity //add to it 
+            totals[name] = !(name in totals) ? quantity : totals[name] + quantity //add to it
             addToRewardsList(name, reward.image, quantity);
         })
         // only want the highest number!
         for (const name in totals) {
             // setTimeout(function(){ }, 10);
-            updateNum(name, totals[name])
+            updateNum(name, totals[name]);
         }
 
     }).catch(function(err) {
@@ -377,11 +385,8 @@ levelInput.oninput = function(thing) {
 }
 
 document.querySelector("[name=tag_submit]").onclick = () => { // same as function() {
-    // DELETE THIS
-    if (document.querySelector("input[name=tag]").value == "") {
-        document.querySelector("input[name=tag]").value = "2UQU0UP90";
-    }
-    
+    if (LOCAL) {document.querySelector("[name=tag]").value="Q0JG9829L"}
+
     var search = initialise_tag();
     if (search.length > 0) {loadPlayer(search)}
 }
@@ -407,6 +412,44 @@ document.querySelector("[name=chest_level]").onmouseout = function() {
     console.log("u")
     levelInput.style.outlineWidth = "0px";
 }
+
+infoButton.onmouseover = function() {
+    infoBox.classList.remove("hide");
+}
+infoButton.onmouseout = function() {
+    infoBox.classList.add("hide");
+}
+infoBox.onmouseover = function() {
+    infoBox.classList.remove("hide");
+}
+infoBox.onmouseout = function() {
+    infoBox.classList.add("hide");
+}
+
+//enter key trigger for inputs
+
+document.querySelector("input[name=tag]").addEventListener("keyup", function(event) {
+    if (event.key === "Enter" || event.keyCode == 13) {
+        document.querySelector("[name=tag_submit]").click();
+    }
+});
+
+document.querySelector("input[name=number]").addEventListener("keyup", function(event) {
+    if (event.key === "Enter" || event.keyCode == 13) {
+        document.querySelector("[name=multiple_drops]").click();
+    }
+});
+
+document.querySelector("[name=level_input]").addEventListener("keyup", function(event) {
+    if (event.key == "Enter" || event.keyCode == 13) {
+        document.querySelector("[name=one_drop]").click();
+    }
+});
+
+
+
+// infoButton.style.left = `${banner.getBoundingClientRect().left + banner.clientWidth + 20}px`;
+// infoBox.style.left = `${banner.getBoundingClientRect().left + banner.clientWidth + 20}px`;
 
 
 setDrop("magic_lucky_drop_1");

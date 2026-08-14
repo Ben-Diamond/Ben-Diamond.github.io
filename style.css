@@ -4,6 +4,7 @@
     border: solid black 1px;
 } */
 
+/*  mobile  */
 
 :root {
     --chest_width: calc(300px * 1.05);
@@ -20,13 +21,15 @@
     
 }
 
-
-
 * {
     float:left;
     user-select: none;
     box-sizing: border-box;
     font-family: arial;
+}
+
+body {
+    background-color: var(--blue1);
 }
 
 img {
@@ -35,6 +38,10 @@ img {
 
 h2 {
     color:red;
+}
+
+a, br {
+    float: none;
 }
 
 .flexbox {
@@ -57,12 +64,16 @@ input[type=text] {
     border-radius:3px;
 }
 
+@media (max-width: 500px)  { 
+    #wrapper {
+        transform:scale(0.5);
+    }
+}
 
 #wrapper {
-    padding: 20px;
+    padding: 5px;
     width: calc(100vw - 17px); /* There seems to be a 8-9px top and right margin by default in Firefox and Edge */
     /* background-color:  rgba(58, 10, 10, 0.11); */
-    background-color: var(--blue1);
     flex-direction: column;
     transform-origin: top center;
 }
@@ -79,6 +90,67 @@ input[type=text] {
     
     -webkit-text-stroke-width: 2px;
 }
+
+/* #info_button{
+    position: absolute;
+    border: solid 1px black;
+}
+
+#info_box{
+    position: absolute;
+
+    font-size: 12px;
+    /* position: absolute; /
+    background-color: white;
+    border: solid 1px var(--blue9);
+
+    text-align: left;
+    -webkit-text-stroke-width: 0;
+    color: black;
+
+    width: 300px;
+    transition: all 0.4s linear;
+} */
+
+
+
+#info_button{
+    width: 30px;
+    height: 30px;
+    transform: translateY(100%);
+
+    border-radius: 20px;
+    border: solid 1px goldenrod;
+    background-color: #e1e37185;
+    
+    color: goldenrod;
+    justify-content: center;
+    font-weight: bold;
+}
+
+#info_box{
+    z-index: 10;
+    font-size: 12px;
+    /* position: absolute; */
+    background-color: white;
+    border: solid 1px var(--blue9);
+
+    text-align: left;
+    -webkit-text-stroke-width: 0;
+    color: black;
+
+    width: 300px;
+    transition: all 0.4s linear;
+}
+
+#info_box.hide {
+    /* pointer-events: none; */
+    cursor: default;
+    opacity: 0;
+}
+
+
+
 
 #tag_container {
     width: 500px;
