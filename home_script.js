@@ -409,7 +409,6 @@ document.querySelector("[name=chest_level]").onmouseover = function() {
     levelInput.style.outlineWidth = "3.5px";
 }
 document.querySelector("[name=chest_level]").onmouseout = function() {
-    console.log("u")
     levelInput.style.outlineWidth = "0px";
 }
 
