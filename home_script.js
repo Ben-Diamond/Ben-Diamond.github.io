@@ -1,5 +1,5 @@
 // arrow functions do not alter "this" btw
-const IMAGES = "images";
+const IMAGES = "https://raw.githubusercontent.com/Ben-Diamond/Ben-Diamond.github.io/master/images";
 const LOCAL = false;
 const API = LOCAL ? "http://localhost:5000/api" : "https://clashroyaleapi.eu.pythonanywhere.com/api";
 
